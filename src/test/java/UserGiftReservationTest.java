@@ -1,0 +1,42 @@
+import com.google.inject.Inject;
+import db.DatabaseService;
+import extensions.AndroidExtension;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import pages.*;
+
+@SuppressWarnings("unused")
+@ExtendWith(AndroidExtension.class)
+public class UserGiftReservationTest {
+
+  @Inject
+  private LoginPage loginPage;
+  @Inject
+  private UsersPage usersPage;
+  @Inject
+  private UsersWishlistsPage usersWishlistsPage;
+  @Inject
+  private UsersWishesPage usersWishesPage;
+  @Inject
+  private FilterPage filterPage;
+  @Inject
+  private DatabaseService dbService;
+
+  @Test
+  void reserveUsersGift() {
+    dbService.resetGiftReservation("satest3");
+    loginPage
+        .login("satest4", "123123")
+        .tapUsersMenu()
+        .openFilter();
+    filterPage
+        .searchForUser("satest3");
+    usersPage
+        .clickUser(1);
+    usersWishlistsPage
+        .tapWishlist(1);
+    usersWishesPage
+        .reserveGift()
+        .checkGiftIsReserved();
+  }
+}
