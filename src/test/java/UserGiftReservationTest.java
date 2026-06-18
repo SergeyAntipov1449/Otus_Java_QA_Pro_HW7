@@ -3,7 +3,11 @@ import db.DatabaseService;
 import extensions.AndroidExtension;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import pages.*;
+import pages.FilterPage;
+import pages.LoginPage;
+import pages.UsersPage;
+import pages.UsersWishesPage;
+import pages.UsersWishlistsPage;
 
 @SuppressWarnings("unused")
 @ExtendWith(AndroidExtension.class)
