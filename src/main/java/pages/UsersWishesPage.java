@@ -1,27 +1,29 @@
 package pages;
 
-import static com.codeborne.selenide.Condition.attribute;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.appium.SelenideAppium.$;
-import static io.appium.java_client.AppiumBy.id;
+import static org.openqa.selenium.By.id;
 
-import com.codeborne.selenide.SelenideElement;
 import com.google.inject.Singleton;
+import components.content.WishesContent;
+import components.items.WishItem;
 
 @Singleton
 public class UsersWishesPage extends AbsBasePage {
 
-  private final SelenideElement actionButton = $(id("ru.otus.wishlist:id/reserved"));
+  private final WishesContent wishesContent =
+      new WishesContent($(id("ru.otus.wishlist:id/gifts")));
 
-  public UsersWishesPage reserveGift() {
-    actionButton
-        .shouldBe(visible)
-        .click();
+  public UsersWishesPage reserveGift(int index) {
+    getWishItem(index).tapReserve();
     return this;
   }
 
-  public void checkGiftIsReserved() {
-    actionButton
-        .shouldHave(attribute("checked", "true"));
+  public void checkGiftIsReserved(int index) {
+    getWishItem(index).assertIsReserved();
+  }
+
+  private WishItem getWishItem(int index) {
+    return wishesContent.get(index).shouldBe(visible);
   }
 }

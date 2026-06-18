@@ -16,26 +16,17 @@ public abstract class AbsItemComponent<T extends AbsItemComponent<T>> extends Ab
   protected SelenideElement subtitle;
   protected SelenideElement editButton;
 
-  protected void assertElementEqualsTo(SelenideElement element, String value) {
-    element.shouldHave(text(value));
-  }
 
   public void assertTitleEqualsTo(String value) {
-    assertElementEqualsTo(title, value);
+    title.shouldHave(text(value).because("Title is not as expected"));
   }
 
   public void assertSubtitleEqualsTo(String value) {
-    assertElementEqualsTo(subtitle, value);
+    subtitle.shouldHave(text(value).because("Subtitle is not as expected"));
   }
 
   public void tapEdit() {
     editButton
-        .shouldBe(visible)
-        .click();
-  }
-
-  public void click() {
-    title
         .shouldBe(visible)
         .click();
   }

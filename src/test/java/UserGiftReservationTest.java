@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import pages.FilterPage;
 import pages.LoginPage;
+import pages.MyWishlistsPage;
 import pages.UsersPage;
 import pages.UsersWishesPage;
 import pages.UsersWishlistsPage;
@@ -26,12 +27,15 @@ public class UserGiftReservationTest {
   @Inject
   private DatabaseService dbService;
 
+  @Inject
+  private MyWishlistsPage myWishlistsPage;
+
   @Test
   void reserveUsersGift() {
     dbService.resetGiftReservation("satest3");
     loginPage
-        .login("satest4", "123123")
-        .tapUsersMenu()
+        .login("satest4", "123123");
+    myWishlistsPage.tapUsersMenu()
         .openFilter();
     filterPage
         .searchForUser("satest3");
@@ -40,7 +44,7 @@ public class UserGiftReservationTest {
     usersWishlistsPage
         .tapWishlist(1);
     usersWishesPage
-        .reserveGift()
-        .checkGiftIsReserved();
+        .reserveGift(1)
+        .checkGiftIsReserved(1);
   }
 }

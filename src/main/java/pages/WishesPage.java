@@ -12,7 +12,8 @@ import components.items.WishItem;
 @Singleton
 public class WishesPage extends AbsBasePage {
 
-  private final WishesContent wishesContent = new WishesContent();
+  private final WishesContent wishesContent =
+      new WishesContent($(id("ru.otus.wishlist:id/gifts")));
   private final SelenideElement addWishItemButton = $(id("ru.otus.wishlist:id/add_button"));
 
   public WishesPage assertNumberOfWishes(int value) {
