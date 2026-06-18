@@ -5,16 +5,17 @@ import components.AbsPageObject;
 import components.NavigationBar;
 import components.TopAppBar;
 
-public abstract class AbsBasePage extends AbsPageObject {
+public abstract class AbsBasePage<T extends AbsBasePage<T>> extends AbsPageObject {
 
   @Inject
   private NavigationBar navigationBar;
   @Inject
   private TopAppBar topAppBar;
 
-  public AbsBasePage tapUsersMenu() {
+  @SuppressWarnings("unchecked")
+  public T tapUsersMenu() {
     navigationBar.tapUsersMenu();
-    return this;
+    return (T) this;
   }
 
   public void openFilter() {

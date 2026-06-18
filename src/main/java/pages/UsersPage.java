@@ -4,7 +4,7 @@ import com.google.inject.Singleton;
 import components.content.UsersContent;
 
 @Singleton
-public class UsersPage extends AbsBasePage {
+public class UsersPage extends AbsBasePage<UsersPage> {
 
   private final UsersContent usersContent = new UsersContent();
 

@@ -8,7 +8,7 @@ import com.codeborne.selenide.SelenideElement;
 import com.google.inject.Singleton;
 
 @Singleton
-public class EditWishPage extends AbsBasePage {
+public class EditWishPage extends AbsBasePage<EditWishPage> {
 
   private final SelenideElement wishTitleInputField = $(id("ru.otus.wishlist:id/name_input"));
   private final SelenideElement wishDescriptionInputField =

@@ -11,7 +11,7 @@ import components.items.WishlistItem;
 
 
 @Singleton
-public class MyWishlistsPage extends AbsBasePage {
+public class MyWishlistsPage extends AbsBasePage<MyWishlistsPage> {
 
   private final WishlistsContent wishlistsContent = new WishlistsContent();
   private final SelenideElement addWishlistItemButton = $(id("ru.otus.wishlist:id/add_button"));

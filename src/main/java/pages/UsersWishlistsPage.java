@@ -6,7 +6,7 @@ import com.google.inject.Singleton;
 import components.content.WishlistsContent;
 
 @Singleton
-public class UsersWishlistsPage extends AbsBasePage {
+public class UsersWishlistsPage extends AbsBasePage<UsersWishlistsPage> {
 
   private final WishlistsContent wishlistsContent = new WishlistsContent();
 

@@ -8,7 +8,7 @@ import com.codeborne.selenide.SelenideElement;
 import com.google.inject.Singleton;
 
 @Singleton
-public class LoginPage extends AbsBasePage {
+public class LoginPage extends AbsBasePage<LoginPage> {
 
   private final SelenideElement usernameInputField =
       $(id("ru.otus.wishlist:id/username_text_input"))

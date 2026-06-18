@@ -9,7 +9,7 @@ import components.content.WishesContent;
 import components.items.WishItem;
 
 @Singleton
-public class UsersWishesPage extends AbsBasePage {
+public class UsersWishesPage extends AbsBasePage<UsersWishesPage> {
 
   private final WishesContent wishesContent =
       new WishesContent($(id("ru.otus.wishlist:id/gifts")));
